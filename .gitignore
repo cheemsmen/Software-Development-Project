@@ -1,0 +1,10 @@
+# IDE
+.idea/
+*.iml
+
+# Maven build output
+target/
+
+# Local notes and Office temporary files
+/pom和Maven.txt
+~$*.docx
