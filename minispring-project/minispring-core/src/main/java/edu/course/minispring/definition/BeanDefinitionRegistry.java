@@ -22,7 +22,12 @@ public final class BeanDefinitionRegistry {
         if (scope == null) {
             throw new MiniSpringException("Scope for bean '" + name + "' must not be null");
         }
-        if (beanClass.isInterface() || Modifier.isAbstract(beanClass.getModifiers())) {
+        if (beanClass.isInterface()
+                || Modifier.isAbstract(beanClass.getModifiers())
+                || beanClass.isPrimitive()
+                || beanClass.isArray()
+                || beanClass.isEnum()
+                || beanClass.isAnnotation()) {
             throw new MiniSpringException(
                     "Bean '" + name + "' must be a concrete class, but was " + beanClass.getName());
         }

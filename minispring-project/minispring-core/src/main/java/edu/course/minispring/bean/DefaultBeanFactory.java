@@ -5,6 +5,7 @@ import edu.course.minispring.ScopeType;
 import edu.course.minispring.annotation.Destroy;
 import edu.course.minispring.annotation.Init;
 import edu.course.minispring.annotation.Qualifier;
+import edu.course.minispring.aop.ProxyFactory;
 import edu.course.minispring.definition.BeanDefinition;
 import edu.course.minispring.definition.BeanDefinitionRegistry;
 import edu.course.minispring.scope.PrototypeScope;
@@ -14,6 +15,7 @@ import edu.course.minispring.scope.SingletonScope;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.lang.reflect.Parameter;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -27,6 +29,8 @@ import java.util.function.Supplier;
 
 public final class DefaultBeanFactory implements BeanFactory {
     private final BeanDefinitionRegistry registry;
+    private final ProxyFactory proxyFactory;
+    private final Object lifecycleLock = new Object();
     private final Scope singletonScope = new SingletonScope();
     private final Scope prototypeScope = new PrototypeScope();
 
@@ -38,7 +42,22 @@ public final class DefaultBeanFactory implements BeanFactory {
     private boolean closed;
 
     public DefaultBeanFactory(BeanDefinitionRegistry registry) {
+        this(registry, new ProxyFactory());
+    }
+
+    public DefaultBeanFactory(BeanDefinitionRegistry registry, ProxyFactory proxyFactory) {
+        if (registry == null) {
+            throw new MiniSpringException("BeanDefinitionRegistry must not be null");
+        }
+        if (proxyFactory == null) {
+            throw new MiniSpringException("ProxyFactory must not be null");
+        }
         this.registry = registry;
+        this.proxyFactory = proxyFactory;
+    }
+
+    public ProxyFactory getProxyFactory() {
+        return proxyFactory;
     }
 
     @Override
@@ -68,52 +87,59 @@ public final class DefaultBeanFactory implements BeanFactory {
         Object bean = getOrCreate(matches.getFirst());
         if (!type.isInstance(bean)) {
             throw new MiniSpringException(
-                    "Bean '" + matches.getFirst().name() + "' is not assignable to " + type.getName());
+                    "Bean '" + matches.getFirst().name()
+                            + "' is proxied and cannot be retrieved by concrete type "
+                            + type.getName() + " (actual runtime type: "
+                            + bean.getClass().getName() + "); request it by an implemented interface");
         }
         return type.cast(bean);
     }
 
     @Override
     public void close() {
-        if (closed) {
-            return;
-        }
-        closed = true;
-
-        List<Throwable> failures = new ArrayList<>();
-        while (!destroyOrder.isEmpty()) {
-            String beanName = destroyOrder.removeLast();
-            Object target = singletonTargets.get(beanName);
-            if (target == null) {
-                continue;
+        synchronized (lifecycleLock) {
+            if (closed) {
+                return;
             }
-            try {
-                invokeLifecycleMethods(beanName, target, Destroy.class, "destroy");
-            } catch (Throwable throwable) {
-                failures.add(throwable);
+            closed = true;
+
+            List<Throwable> failures = new ArrayList<>();
+            while (!destroyOrder.isEmpty()) {
+                String beanName = destroyOrder.removeLast();
+                Object target = singletonTargets.get(beanName);
+                if (target == null) {
+                    continue;
+                }
+                try {
+                    invokeLifecycleMethods(beanName, target, Destroy.class, "destroy");
+                } catch (Throwable throwable) {
+                    failures.add(throwable);
+                }
             }
-        }
 
-        singletonTargets.clear();
-        singletonScope.clear();
-        prototypeScope.clear();
-        creating.clear();
-        creationPath.clear();
+            singletonTargets.clear();
+            singletonScope.clear();
+            prototypeScope.clear();
+            creating.clear();
+            creationPath.clear();
 
-        if (!failures.isEmpty()) {
-            MiniSpringException exception =
-                    new MiniSpringException("One or more bean destroy methods failed");
-            failures.forEach(exception::addSuppressed);
-            throw exception;
+            if (!failures.isEmpty()) {
+                MiniSpringException exception =
+                        new MiniSpringException("One or more bean destroy methods failed");
+                failures.forEach(exception::addSuppressed);
+                throw exception;
+            }
         }
     }
 
     private Object getOrCreate(BeanDefinition definition) {
-        Supplier<Object> objectFactory = () -> create(definition);
-        if (definition.scope() == ScopeType.SINGLETON) {
-            return singletonScope.get(definition.name(), objectFactory);
+        synchronized (lifecycleLock) {
+            Supplier<Object> objectFactory = () -> create(definition);
+            if (definition.scope() == ScopeType.SINGLETON) {
+                return singletonScope.get(definition.name(), objectFactory);
+            }
+            return prototypeScope.get(definition.name(), objectFactory);
         }
-        return prototypeScope.get(definition.name(), objectFactory);
     }
 
     private Object create(BeanDefinition definition) {
@@ -131,12 +157,13 @@ public final class DefaultBeanFactory implements BeanFactory {
             Object target = instantiate(definition, constructor, arguments);
 
             invokeLifecycleMethods(beanName, target, Init.class, "init");
+            Object exposed = proxyFactory.wrapIfNeeded(target);
 
             if (definition.scope() == ScopeType.SINGLETON) {
                 singletonTargets.put(beanName, target);
                 destroyOrder.addLast(beanName);
             }
-            return target;
+            return exposed;
         } finally {
             creationPath.removeLast();
             creating.remove(beanName);
@@ -169,7 +196,16 @@ public final class DefaultBeanFactory implements BeanFactory {
             BeanDefinition dependency = qualifier == null
                     ? findUniqueDependency(parameter, constructor)
                     : findQualifiedDependency(parameter, qualifier, constructor);
-            arguments[index] = getOrCreate(dependency);
+            Object dependencyInstance = getOrCreate(dependency);
+            if (!parameter.getType().isInstance(dependencyInstance)) {
+                throw new MiniSpringException(
+                        "Dependency '" + dependency.name() + "' for constructor "
+                                + constructor.getDeclaringClass().getName()
+                                + " is proxied and cannot be injected into concrete type "
+                                + parameter.getType().getName()
+                                + "; inject via an implemented interface");
+            }
+            arguments[index] = dependencyInstance;
         }
         return arguments;
     }
@@ -237,6 +273,7 @@ public final class DefaultBeanFactory implements BeanFactory {
             Object target,
             Class<? extends java.lang.annotation.Annotation> annotationType,
             String lifecycleName) {
+        validateLifecycleMethods(beanName, target.getClass(), annotationType, lifecycleName);
         Method[] methods = target.getClass().getMethods();
         for (Method method : methods) {
             if (!method.isAnnotationPresent(annotationType)) {
@@ -257,6 +294,29 @@ public final class DefaultBeanFactory implements BeanFactory {
                 throw new MiniSpringException(
                         "@" + lifecycleName + " method on bean '" + beanName + "' threw an exception",
                         exception.getCause());
+            }
+        }
+    }
+
+    private void validateLifecycleMethods(
+            String beanName,
+            Class<?> targetClass,
+            Class<? extends java.lang.annotation.Annotation> annotationType,
+            String lifecycleName) {
+        for (Class<?> current = targetClass;
+                current != null && current != Object.class;
+                current = current.getSuperclass()) {
+            for (Method declaredMethod : current.getDeclaredMethods()) {
+                if (!declaredMethod.isAnnotationPresent(annotationType)) {
+                    continue;
+                }
+                int modifiers = declaredMethod.getModifiers();
+                if (!Modifier.isPublic(modifiers) || Modifier.isStatic(modifiers)) {
+                    throw new MiniSpringException(
+                            "Bean '" + beanName + "' @" + lifecycleName
+                                    + " method must be public and non-static: "
+                                    + current.getName() + "#" + declaredMethod.getName());
+                }
             }
         }
     }
