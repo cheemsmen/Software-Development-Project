@@ -12,6 +12,8 @@
     <modules>
         <module>minispring-core</module>
         <module>minispring-tests</module>
+        <module>demo-venue</module>
+        <module>demo-library</module>
     </modules>
 
     <properties>
