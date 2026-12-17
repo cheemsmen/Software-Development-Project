@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1460" viewBox="0 0 1800 1460">
+<rect width="1800" height="1460" fill="#FFFFFF"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3F4A5A"/></marker></defs>
+<rect x="15.0" y="40" width="190" height="86" rx="10" ry="10" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.2"/>
+<text x="110" y="74" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="16" font-weight="bold" fill="#1F2937" text-anchor="middle">调用方</text>
+<text x="110" y="98" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="14" fill="#4B5563" text-anchor="middle">App / Demo</text>
+<line x1="110" y1="126" x2="110" y2="1350" stroke="#9AA7B8" stroke-width="1.8" stroke-dasharray="6 6"/>
+<rect x="240.0" y="40" width="240" height="86" rx="10" ry="10" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.2"/>
+<text x="360" y="74" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="16" font-weight="bold" fill="#1F2937" text-anchor="middle">MiniApplicationContext</text>
+<text x="360" y="98" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="14" fill="#4B5563" text-anchor="middle">外观</text>
+<line x1="360" y1="126" x2="360" y2="1350" stroke="#9AA7B8" stroke-width="1.8" stroke-dasharray="6 6"/>
+<rect x="495.0" y="40" width="230" height="86" rx="10" ry="10" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.2"/>
+<text x="610" y="74" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="16" font-weight="bold" fill="#1F2937" text-anchor="middle">MetricsBeanFactory</text>
+<text x="610" y="98" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="14" fill="#4B5563" text-anchor="middle">装饰器</text>
+<line x1="610" y1="126" x2="610" y2="1350" stroke="#9AA7B8" stroke-width="1.8" stroke-dasharray="6 6"/>
+<rect x="745.0" y="40" width="240" height="86" rx="10" ry="10" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.2"/>
+<text x="865" y="74" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="16" font-weight="bold" fill="#1F2937" text-anchor="middle">DefaultBeanFactory</text>
+<text x="865" y="98" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="14" fill="#4B5563" text-anchor="middle">工厂</text>
+<line x1="865" y1="126" x2="865" y2="1350" stroke="#9AA7B8" stroke-width="1.8" stroke-dasharray="6 6"/>
+<rect x="1005.0" y="40" width="230" height="86" rx="10" ry="10" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.2"/>
+<text x="1120" y="74" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="16" font-weight="bold" fill="#1F2937" text-anchor="middle">BeanDefinitionRegistry</text>
+<text x="1120" y="98" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="14" fill="#4B5563" text-anchor="middle">注册表</text>
+<line x1="1120" y1="126" x2="1120" y2="1350" stroke="#9AA7B8" stroke-width="1.8" stroke-dasharray="6 6"/>
+<rect x="1270.0" y="40" width="200" height="86" rx="10" ry="10" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.2"/>
+<text x="1370" y="74" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="16" font-weight="bold" fill="#1F2937" text-anchor="middle">Scope</text>
+<text x="1370" y="98" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="14" fill="#4B5563" text-anchor="middle">单例 / 原型</text>
+<line x1="1370" y1="126" x2="1370" y2="1350" stroke="#9AA7B8" stroke-width="1.8" stroke-dasharray="6 6"/>
+<rect x="1520.0" y="40" width="220" height="86" rx="10" ry="10" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.2"/>
+<text x="1630" y="74" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="16" font-weight="bold" fill="#1F2937" text-anchor="middle">ProxyFactory</text>
+<text x="1630" y="98" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="14" fill="#4B5563" text-anchor="middle">动态代理</text>
+<line x1="1630" y1="126" x2="1630" y2="1350" stroke="#9AA7B8" stroke-width="1.8" stroke-dasharray="6 6"/>
+<line x1="110" y1="180" x2="360" y2="180" stroke="#3F4A5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="-104" y="153" width="679" height="23" fill="#FFFFFF" rx="4"/><text x="235.0" y="168" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">1 register("venueService", VenueService.class, SINGLETON)</text>
+<line x1="360" y1="235" x2="1120" y2="235" stroke="#3F4A5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="558" y="208" width="363" height="23" fill="#FFFFFF" rx="4"/><text x="740.0" y="223" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">2 写入 BeanDefinition（只登记，不创建对象）</text>
+<line x1="110" y1="290" x2="360" y2="290" stroke="#3F4A5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="42" y="263" width="386" height="23" fill="#FFFFFF" rx="4"/><text x="235.0" y="278" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">3 start()：state 由 NEW 变为 RUNNING</text>
+<line x1="110" y1="345" x2="360" y2="345" stroke="#3F4A5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="42" y="318" width="386" height="23" fill="#FFFFFF" rx="4"/><text x="235.0" y="333" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">4 getBean(VenueOperations.class)</text>
+<line x1="360" y1="400" x2="610" y2="400" stroke="#3F4A5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="391" y="373" width="188" height="23" fill="#FFFFFF" rx="4"/><text x="485.0" y="388" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">5 getBean(type)</text>
+<line x1="610" y1="455" x2="865" y2="455" stroke="#3F4A5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="533" y="428" width="410" height="23" fill="#FFFFFF" rx="4"/><text x="737.5" y="443" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">6 delegate.getBean(type)（失败则记一次失败）</text>
+<line x1="865" y1="510" x2="1120" y2="510" stroke="#3F4A5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="881" y="483" width="223" height="23" fill="#FFFFFF" rx="4"/><text x="992.5" y="498" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">7 findByType(type)</text>
+<line x1="1120" y1="565" x2="865" y2="565" stroke="#3F4A5A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="799" y="538" width="386" height="23" fill="#FFFFFF" rx="4"/><text x="992.5" y="553" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">8 唯一匹配；多个则抛 Multiple beans found</text>
+<line x1="865" y1="620" x2="1370" y2="620" stroke="#3F4A5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="959" y="593" width="316" height="23" fill="#FFFFFF" rx="4"/><text x="1117.5" y="608" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">9 get(name, objectFactory)</text>
+<line x1="1370" y1="675" x2="865" y2="675" stroke="#3F4A5A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="1000" y="648" width="234" height="23" fill="#FFFFFF" rx="4"/><text x="1117.5" y="663" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">10 单例已存在则直接返回；本次未命中</text>
+<path d="M 865 730 h 44 v 26 h -44" fill="none" stroke="#3F4A5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="919" y="731" width="808" height="23" fill="#FFFFFF" rx="4"/><text x="919" y="746" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="start" font-weight="normal">11 findSinglePublicConstructor → resolveArguments（逐参数递归 getOrCreate）</text>
+<line x1="865" y1="785" x2="1120" y2="785" stroke="#3F4A5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="811" y="758" width="363" height="23" fill="#FFFFFF" rx="4"/><text x="992.5" y="773" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">12 按参数类型查依赖 / @Qualifier 取指定名称</text>
+<path d="M 865 840 h 44 v 26 h -44" fill="none" stroke="#3F4A5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="919" y="841" width="340" height="23" fill="#FFFFFF" rx="4"/><text x="919" y="856" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="start" font-weight="normal">13 instantiate → 调用 @Init 方法</text>
+<line x1="865" y1="895" x2="1630" y2="895" stroke="#3F4A5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1107" y="868" width="281" height="23" fill="#FFFFFF" rx="4"/><text x="1247.5" y="883" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">14 wrapIfNeeded(target)</text>
+<line x1="1630" y1="950" x2="865" y2="950" stroke="#3F4A5A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="1072" y="923" width="351" height="23" fill="#FFFFFF" rx="4"/><text x="1247.5" y="938" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">15 返回代理；无 @Monitored 方法则返回原对象</text>
+<line x1="865" y1="1005" x2="1370" y2="1005" stroke="#3F4A5A" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="954" y="978" width="328" height="23" fill="#FFFFFF" rx="4"/><text x="1117.5" y="993" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">16 单例缓存：target 与对外暴露的代理分开保存</text>
+<line x1="865" y1="1060" x2="610" y2="1060" stroke="#3F4A5A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="632" y="1033" width="211" height="23" fill="#FFFFFF" rx="4"/><text x="737.5" y="1048" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">17 返回 Bean（记一次成功）</text>
+<line x1="610" y1="1115" x2="360" y2="1115" stroke="#3F4A5A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="438" y="1088" width="94" height="23" fill="#FFFFFF" rx="4"/><text x="485.0" y="1103" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">18 原样返回</text>
+<line x1="360" y1="1170" x2="110" y2="1170" stroke="#3F4A5A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="106" y="1143" width="258" height="23" fill="#FFFFFF" rx="4"/><text x="235.0" y="1158" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#1F2937" text-anchor="middle" font-weight="normal">19 得到同一单例（二次请求直接命中缓存）</text>
+<rect x="600" y="1265" width="1120" height="180" rx="10" fill="#F7F9FC" stroke="#8A94A6" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="625" y="1297" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="17" font-weight="bold" fill="#1F2937">异常分支（同一路径上的四类失败）</text>
+<text x="625" y="1325" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="16" font-weight="normal" fill="#4B5563">构造环 → “Circular constructor dependency: a -&gt; b -&gt; a”，半成品不进入缓存</text>
+<text x="625" y="1353" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="16" font-weight="normal" fill="#4B5563">无唯一 public 构造器 / 值类型参数 → 明确报错并指明 bean 名与构造器</text>
+<text x="625" y="1381" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="16" font-weight="normal" fill="#4B5563">多候选依赖未写 @Qualifier → 消息列出全部候选名并提示 use @Qualifier</text>
+<text x="625" y="1409" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="16" font-weight="normal" fill="#4B5563">以上异常均向上穿透装饰器，失败计数 +1，异常类型与消息不被改写</text>
+</svg>

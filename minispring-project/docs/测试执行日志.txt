@@ -1,0 +1,176 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] minispring-project                                                 [pom]
+[INFO] MiniSpring Core                                                    [jar]
+[INFO] Demo Venue                                                         [jar]
+[INFO] Demo Library                                                       [jar]
+[INFO] MiniSpring Tests                                                   [jar]
+[INFO] 
+[INFO] -------------------< edu.course:minispring-project >--------------------
+[INFO] Building minispring-project 1.0-SNAPSHOT                           [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ minispring-project ---
+[INFO] 
+[INFO] ---------------------< edu.course:minispring-core >---------------------
+[INFO] Building MiniSpring Core 1.0-SNAPSHOT                              [2/5]
+[INFO]   from minispring-core\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ minispring-core ---
+[INFO] Deleting C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\minispring-core\target
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ minispring-core ---
+[INFO] skip non existing resourceDirectory C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\minispring-core\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ minispring-core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 23 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ minispring-core ---
+[INFO] skip non existing resourceDirectory C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\minispring-core\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ minispring-core ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ minispring-core ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ minispring-core ---
+[INFO] Building jar: C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\minispring-core\target\minispring-core-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------------< edu.course:demo-venue >------------------------
+[INFO] Building Demo Venue 1.0-SNAPSHOT                                   [3/5]
+[INFO]   from demo-venue\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ demo-venue ---
+[INFO] Deleting C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\demo-venue\target
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ demo-venue ---
+[INFO] skip non existing resourceDirectory C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\demo-venue\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ demo-venue ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ demo-venue ---
+[INFO] skip non existing resourceDirectory C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\demo-venue\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ demo-venue ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ demo-venue ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ demo-venue ---
+[INFO] Building jar: C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\demo-venue\target\demo-venue-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------------< edu.course:demo-library >-----------------------
+[INFO] Building Demo Library 1.0-SNAPSHOT                                 [4/5]
+[INFO]   from demo-library\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ demo-library ---
+[INFO] Deleting C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\demo-library\target
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ demo-library ---
+[INFO] skip non existing resourceDirectory C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\demo-library\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ demo-library ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 28 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ demo-library ---
+[INFO] skip non existing resourceDirectory C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\demo-library\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ demo-library ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ demo-library ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ demo-library ---
+[INFO] Building jar: C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\demo-library\target\demo-library-1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --------------------< edu.course:minispring-tests >---------------------
+[INFO] Building MiniSpring Tests 1.0-SNAPSHOT                             [5/5]
+[INFO]   from minispring-tests\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ minispring-tests ---
+[INFO] Deleting C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\minispring-tests\target
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ minispring-tests ---
+[INFO] skip non existing resourceDirectory C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\minispring-tests\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ minispring-tests ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ minispring-tests ---
+[INFO] skip non existing resourceDirectory C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\minispring-tests\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ minispring-tests ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 49 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ minispring-tests ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.course.demo.library.LibraryBorrowRulesTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.151 s -- in edu.course.demo.library.LibraryBorrowRulesTest
+[INFO] Running edu.course.demo.library.LibraryContainerIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in edu.course.demo.library.LibraryContainerIntegrationTest
+[INFO] Running edu.course.demo.library.LibraryEventTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in edu.course.demo.library.LibraryEventTest
+[INFO] Running edu.course.demo.library.SmsAdapterTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in edu.course.demo.library.SmsAdapterTest
+[INFO] Running edu.course.demo.venue.VenueIntegrationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in edu.course.demo.venue.VenueIntegrationTest
+[INFO] Running edu.course.minispring.AnnotationContractTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in edu.course.minispring.AnnotationContractTest
+[INFO] Running edu.course.minispring.AopProxyTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in edu.course.minispring.AopProxyTest
+[INFO] Running edu.course.minispring.CircularDependencyTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in edu.course.minispring.CircularDependencyTest
+[INFO] Running edu.course.minispring.ConstructorInjectionTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in edu.course.minispring.ConstructorInjectionTest
+[INFO] Running edu.course.minispring.DefinitionValidationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in edu.course.minispring.DefinitionValidationTest
+[INFO] Running edu.course.minispring.MetricsDecoratorTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in edu.course.minispring.MetricsDecoratorTest
+[INFO] Running edu.course.minispring.QualifierResolutionTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in edu.course.minispring.QualifierResolutionTest
+[INFO] Running edu.course.minispring.RegistrationAndLookupTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in edu.course.minispring.RegistrationAndLookupTest
+[INFO] Running edu.course.minispring.ScopeAndLifecycleTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in edu.course.minispring.ScopeAndLifecycleTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 78, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ minispring-tests ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO] Building jar: C:\Users\MEC\Desktop\软构项目\Software-Development-Project\minispring-project\minispring-tests\target\minispring-tests-1.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for minispring-project 1.0-SNAPSHOT:
+[INFO] 
+[INFO] minispring-project ................................. SUCCESS [  0.356 s]
+[INFO] MiniSpring Core .................................... SUCCESS [  5.649 s]
+[INFO] Demo Venue ......................................... SUCCESS [  0.768 s]
+[INFO] Demo Library ....................................... SUCCESS [  2.098 s]
+[INFO] MiniSpring Tests ................................... SUCCESS [  5.996 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  15.096 s
+[INFO] Finished at: 2026-12-17T19:14:25+08:00
+[INFO] ------------------------------------------------------------------------
