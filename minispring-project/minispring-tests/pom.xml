@@ -19,6 +19,19 @@
             <artifactId>minispring-core</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <!-- 集成测试需要装配两个业务应用；依赖方向为 tests -> demo -> core，core 不反向依赖任何模块 -->
+        <dependency>
+            <groupId>edu.course</groupId>
+            <artifactId>demo-venue</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>edu.course</groupId>
+            <artifactId>demo-library</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
