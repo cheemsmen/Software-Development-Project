@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780">
+<rect width="1400" height="780" fill="#FFFFFF"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3F4A5A"/></marker></defs>
+<rect x="380" y="60" width="640" height="118" rx="12" ry="12" fill="#FDF1E3" stroke="#C1772F" stroke-width="2.4"/>
+<text x="700.0" y="98.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">minispring-tests</text>
+<text x="700.0" y="126.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">JUnit 5 测试模块：14 个测试类 / 78 个用例 / 33 个测试 Bean</text>
+<text x="700.0" y="154.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">pom.xml 中 demo 依赖为 test 作用域</text>
+<rect x="60" y="300" width="540" height="118" rx="12" ry="12" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.4"/>
+<text x="330.0" y="338.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">demo-venue</text>
+<text x="330.0" y="366.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">场地登记演示：VenueService / VenueStore / 通知发送</text>
+<text x="330.0" y="394.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">以接口 VenueOperations 对外暴露</text>
+<rect x="800" y="300" width="540" height="118" rx="12" ry="12" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.4"/>
+<text x="1070.0" y="338.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">demo-library</text>
+<text x="1070.0" y="366.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">图书借阅演示：工作流 / 策略 / 状态 / 事件 / 适配器</text>
+<text x="1070.0" y="394.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">以接口 LibraryOperations 对外暴露</text>
+<rect x="380" y="560" width="640" height="140" rx="12" ry="12" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.4"/>
+<text x="700.0" y="609.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">minispring-core</text>
+<text x="700.0" y="637.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">IoC 容器（注册、创建、注入、作用域、生命周期）</text>
+<text x="700.0" y="665.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">AOP 动态代理 + 访问统计；18 个源文件，无第三方运行时依赖</text>
+<polyline points="560,178 560,240 330,240 330,300" fill="none" stroke="#3F4A5A" stroke-width="2.2" marker-end="url(#ah)"/>
+<polyline points="840,178 840,240 1070,240 1070,300" fill="none" stroke="#3F4A5A" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="354" y="217" width="152" height="23" fill="#FFFFFF" rx="4"/><text x="430" y="232" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#4B5563" text-anchor="middle" font-weight="normal">依赖（test 作用域）</text>
+<rect x="894" y="217" width="152" height="23" fill="#FFFFFF" rx="4"/><text x="970" y="232" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#4B5563" text-anchor="middle" font-weight="normal">依赖（test 作用域）</text>
+<polyline points="330,418 330,500 620,500 620,560" fill="none" stroke="#3F4A5A" stroke-width="2.2" marker-end="url(#ah)"/>
+<polyline points="1070,418 1070,500 780,500 780,560" fill="none" stroke="#3F4A5A" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="360" y="477" width="141" height="23" fill="#FFFFFF" rx="4"/><text x="430" y="492" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#4B5563" text-anchor="middle" font-weight="normal">依赖（compile）</text>
+<rect x="900" y="477" width="141" height="23" fill="#FFFFFF" rx="4"/><text x="970" y="492" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#4B5563" text-anchor="middle" font-weight="normal">依赖（compile）</text>
+<text x="700" y="740" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="16" fill="#4B5563" text-anchor="middle" font-weight="normal">箭头表示 Maven 模块依赖方向：上层依赖下层，下层不引用上层任何类型；核心模块不出现任何 demo 包名</text>
+</svg>

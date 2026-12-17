@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1050" viewBox="0 0 1500 1050">
+<rect width="1500" height="1050" fill="#FFFFFF"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3F4A5A"/></marker></defs>
+<rect x="380" y="40" width="740" height="130" rx="12" ry="12" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.4"/>
+<text x="750.0" y="84.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">MiniApplicationContext（外观）</text>
+<text x="750.0" y="112.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">register / start / getBean / getBeanAccessStats / close</text>
+<text x="750.0" y="140.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">私有状态 state：NEW → RUNNING → CLOSED</text>
+<rect x="760" y="210" width="330" height="110" rx="12" ry="12" fill="#FFFFFF" stroke="#3F6398" stroke-width="2.4" stroke-dasharray="7 5"/>
+<text x="925.0" y="246.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">«interface» BeanFactory</text>
+<text x="925.0" y="272.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="17" font-weight="normal" fill="#4B5563" text-anchor="middle">getBean(String)</text>
+<text x="925.0" y="298.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="17" font-weight="normal" fill="#4B5563" text-anchor="middle">getBean(Class&lt;T&gt;) / close()</text>
+<rect x="100" y="420" width="400" height="150" rx="12" ry="12" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.4"/>
+<text x="300.0" y="460.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">MetricsBeanFactory（装饰器）</text>
+<text x="300.0" y="488.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">implements BeanFactory，delegate 委托</text>
+<text x="300.0" y="516.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">成功 / 失败计数（synchronized）</text>
+<text x="300.0" y="544.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">getBeanAccessStats()</text>
+<rect x="1000" y="420" width="450" height="170" rx="12" ry="12" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.4"/>
+<text x="1225.0" y="470.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">DefaultBeanFactory（工厂）</text>
+<text x="1225.0" y="498.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">registry / proxyFactory</text>
+<text x="1225.0" y="526.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">singletonTargets / destroyOrder / creating</text>
+<text x="1225.0" y="554.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="18" font-weight="normal" fill="#4B5563" text-anchor="middle">两个 Scope 实现：Singleton / Prototype</text>
+<polyline points="700,170 700,195 300,195 300,420" fill="none" stroke="#3F4A5A" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="426" y="193" width="188" height="23" fill="#FFFFFF" rx="4"/><text x="520" y="208" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#4B5563" text-anchor="middle" font-weight="normal">持有：容器只通过它取 Bean</text>
+<polyline points="500,495 1000,495" fill="none" stroke="#3F4A5A" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="609" y="468" width="281" height="23" fill="#FFFFFF" rx="4"/><text x="750" y="483" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="15" fill="#4B5563" text-anchor="middle" font-weight="normal">delegate 委托：真实创建与缓存在此完成</text>
+<polyline points="300,420 300,355 820,355 820,320" fill="none" stroke="#3F4A5A" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<polyline points="1230,420 1230,355 1030,355 1030,320" fill="none" stroke="#3F4A5A" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<rect x="543" y="332" width="34" height="22" fill="#FFFFFF" rx="4"/><text x="560" y="346" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="normal">实现</text>
+<rect x="1153" y="332" width="34" height="22" fill="#FFFFFF" rx="4"/><text x="1170" y="346" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="normal">实现</text>
+<rect x="60" y="700" width="380" height="140" rx="12" ry="12" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.4"/>
+<text x="250.0" y="749.9" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="21" font-weight="bold" fill="#1F2937" text-anchor="middle">BeanDefinitionRegistry</text>
+<text x="250.0" y="775.9" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="17" font-weight="normal" fill="#4B5563" text-anchor="middle">register / get / require / findByType</text>
+<text x="250.0" y="801.9" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="17" font-weight="normal" fill="#4B5563" text-anchor="middle">BeanDefinition(name, class, scope)</text>
+<rect x="480" y="700" width="380" height="140" rx="12" ry="12" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.4"/>
+<text x="670.0" y="751.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">«interface» Scope（策略）</text>
+<text x="670.0" y="777.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="17" font-weight="normal" fill="#4B5563" text-anchor="middle">get(name, Supplier) 取或建</text>
+<text x="670.0" y="803.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="17" font-weight="normal" fill="#4B5563" text-anchor="middle">SingletonScope / PrototypeScope</text>
+<rect x="900" y="690" width="540" height="200" rx="12" ry="12" fill="#EDF2FA" stroke="#3F6398" stroke-width="2.4"/>
+<text x="1170.0" y="741.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">ProxyFactory（动态代理）</text>
+<text x="1170.0" y="769.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="17" font-weight="normal" fill="#4B5563" text-anchor="middle">wrapIfNeeded(target)：无 @Monitored 返回原对象</text>
+<text x="1170.0" y="797.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="17" font-weight="normal" fill="#4B5563" text-anchor="middle">拦截器链 Logging → Timing（责任链）</text>
+<text x="1170.0" y="825.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="17" font-weight="normal" fill="#4B5563" text-anchor="middle">ReflectiveMethodInvocation#proceed 推进</text>
+<text x="1170.0" y="853.3" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="17" font-weight="normal" fill="#4B5563" text-anchor="middle">InvocationTraceRecorder 记录五段轨迹</text>
+<polyline points="1225,590 1225,645 250,645 250,700" fill="none" stroke="#3F4A5A" stroke-width="2.2" marker-end="url(#ah)"/>
+<polyline points="670,645 670,700" fill="none" stroke="#3F4A5A" stroke-width="2.2" marker-end="url(#ah)"/>
+<polyline points="1170,645 1170,690" fill="none" stroke="#3F4A5A" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="378" y="624" width="143" height="22" fill="#FFFFFF" rx="4"/><text x="450" y="638" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="normal">读取定义 / 按类型查询</text>
+<rect x="710" y="622" width="99" height="22" fill="#FFFFFF" rx="4"/><text x="760" y="636" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="normal">创建、缓存与销毁</text>
+<rect x="932" y="666" width="176" height="22" fill="#FFFFFF" rx="4"/><text x="1020" y="680" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="normal">wrapIfNeeded 增强</text>
+<rect x="60" y="900" width="520" height="96" rx="12" ry="12" fill="#FFFFFF" stroke="#3F6398" stroke-width="2.4" stroke-dasharray="7 5"/>
+<text x="320.0" y="942.0" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="22" font-weight="bold" fill="#1F2937" text-anchor="middle">注解（运行期反射读取）</text>
+<text x="320.0" y="968.0" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="17" font-weight="normal" fill="#4B5563" text-anchor="middle">@Init / @Destroy / @Monitored / @Qualifier</text>
+<rect x="620" y="900" width="340" height="96" rx="12" ry="12" fill="#FFFFFF" stroke="#3F6398" stroke-width="2.4" stroke-dasharray="7 5"/>
+<text x="790.0" y="942.0" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="22" font-weight="bold" fill="#1F2937" text-anchor="middle">BeanAccessStats</text>
+<text x="790.0" y="968.0" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="17" font-weight="normal" fill="#4B5563" text-anchor="middle">(总请求, 成功, 失败)</text>
+<rect x="1000" y="920" width="440" height="76" rx="12" ry="12" fill="#FFFFFF" stroke="#3F6398" stroke-width="2.4" stroke-dasharray="7 5"/>
+<text x="1220.0" y="952.0" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="22" font-weight="bold" fill="#1F2937" text-anchor="middle">MiniSpringException</text>
+<text x="1220.0" y="976.0" font-family="'Microsoft YaHei','SimHei',sans-serif" font-size="16" font-weight="normal" fill="#4B5563" text-anchor="middle">所有非法状态与配置错误的统一出口</text>
+</svg>
